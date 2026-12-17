@@ -1,0 +1,472 @@
+<!doctype html>
+<!-- CaymanCasteel init 12162026 -->
+<!-- Main page for vadensvandaswebpage -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SillyGoofyOrchidMan Website</title>
+  <!-- CaymanCasteel init 12162026 -->
+  <style>
+    /* These colors and the see-through effect are used around the shop controls. */
+    :root {
+      color-scheme: dark;
+      --accent: #d946ef;
+      --glass: rgba(10, 10, 12, .72);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #09090b;
+      color: white;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    button { font: inherit; }
+
+    /* Keeps the whole page centered on wide screens. */
+    .app {
+      height: 100vh;
+      height: 100dvh;
+      width: 100%;
+      display: grid;
+      place-items: center;
+    }
+
+    /* This is the phone-sized shop area. */
+    .phone {
+      position: relative;
+      width: min(100%, 430px);
+      height: 100%;
+      overflow: hidden;
+      background: #111;
+    }
+
+    /* The feed scrolls one product at a time from top to bottom. */
+    .feed {
+      height: 100%;
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
+      scroll-snap-type: y mandatory;
+      scrollbar-width: none;
+    }
+
+    .feed::-webkit-scrollbar { display: none; }
+
+    /* CaymanCasteel init 12162026 */
+    .slide {
+      position: relative;
+      height: 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      overflow: hidden;
+      background: #d8cdd8;
+    }
+
+    .slide-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+
+    .online-orchid {
+      position: absolute;
+      z-index: 1;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: drop-shadow(0 18px 18px rgba(0, 0, 0, .28));
+    }
+
+    /* The first slide uses the image's natural proportions instead of filling
+       the whole screen. CaymanCasteel init 12162026 */
+    .slide.title-slide .online-orchid {
+      left: 50%;
+      top: 14%;
+      width: 85%;
+      height: auto;
+      transform: translateX(-50%);
+      object-fit: contain;
+    }
+
+    .title-slide .details,
+    .title-slide .side-actions,
+    .title-slide .slide-count {
+      display: none;
+    }
+
+    .title-slide-copy {
+      position: absolute;
+      z-index: 3;
+      left: 24px;
+      right: 24px;
+      bottom: 12%;
+      text-align: center;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, .55);
+    }
+
+    .title-slide-copy h1 {
+      margin: 0 0 8px;
+      font-size: 38px;
+      line-height: .95;
+    }
+
+    .title-slide-copy p {
+      margin: 0;
+      font-size: 14px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .shade {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,.28) 0%, transparent 22%, transparent 52%, rgba(0,0,0,.82) 100%);
+      pointer-events: none;
+    }
+
+    /* The top area holds the page name and quick buttons. */
+    .topbar {
+      position: absolute;
+      z-index: 5;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: max(14px, env(safe-area-inset-top)) 14px 10px;
+    }
+
+    .brand {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -.5px;
+      text-shadow: 0 1px 8px rgba(0,0,0,.35);
+    }
+
+    .top-actions { display: flex; gap: 8px; }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border: 0;
+      border-radius: 50%;
+      color: white;
+      background: rgba(0,0,0,.32);
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+    }
+
+    /* CaymanCasteel init 12162026 -->
+    /* Product name, price, and shopping button sit in this bottom area. */
+    .details {
+      position: absolute;
+      z-index: 4;
+      left: 14px;
+      right: 76px;
+      bottom: max(24px, env(safe-area-inset-bottom));
+    }
+
+    .shop-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      padding: 6px 9px;
+      border-radius: 999px;
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .shop-label span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+    }
+
+    .title {
+      margin: 0 0 5px;
+      font-size: 22px;
+      line-height: 1.05;
+      text-shadow: 0 2px 12px rgba(0,0,0,.45);
+    }
+
+    .meta {
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+
+    .price { font-size: 21px; font-weight: 800; }
+    .compare { color: rgba(255,255,255,.7); font-size: 13px; text-decoration: line-through; }
+
+    .add {
+      width: 100%;
+      height: 46px;
+      border: 0;
+      border-radius: 12px;
+      background: white;
+      color: #111;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Likes and sharing buttons along the right edge. */
+    .side-actions {
+      position: absolute;
+      z-index: 5;
+      right: 10px;
+      bottom: max(28px, env(safe-area-inset-bottom));
+      display: grid;
+      gap: 16px;
+      justify-items: center;
+    }
+
+    .action {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: white;
+      font-size: 11px;
+      text-align: center;
+      cursor: pointer;
+      text-shadow: 0 1px 5px #000;
+    }
+
+    .action-circle {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      margin: 0 auto 3px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 50%;
+      background: rgba(0,0,0,.38);
+      backdrop-filter: blur(10px);
+      font-size: 22px;
+    }
+
+    .action.liked .action-circle { color: #fb7185; }
+
+    .slide-count {
+      position: absolute;
+      z-index: 6;
+      left: 50%;
+      top: 64px;
+      transform: translateX(-50%);
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(0,0,0,.28);
+      font-size: 11px;
+      backdrop-filter: blur(8px);
+    }
+
+    @media (min-width: 431px) {
+      .phone { height: min(100vh, 900px); border-radius: 24px; box-shadow: 0 24px 80px rgba(0,0,0,.55); }
+    }
+
+    @media (max-width: 430px) {
+      .phone { border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- CaymanCasteel init 12162026 -->
+  <main class="app">
+    <!-- CaymanCasteel init 12162026 -->
+    <section class="phone" aria-label="vadensvandaswebpage orchid product feed">
+      <header class="topbar">
+        <div class="brand">vadensvandaswebpage</div>
+        <!-- CaymanCasteel init 12162026 -->
+        <div class="top-actions">
+          <button class="icon-btn" aria-label="Search">&#128269;</button>
+          <button class="icon-btn" aria-label="Shopping bag">&#128717;</button>
+        </div>
+      </header>
+
+      <!-- Each article below is one full-screen product slide. -->
+
+
+
+      <!-- LOGO HOME PAGE -->
+      <div class="feed" id="feed">
+        <article class="slide title-slide">
+          <img class="online-orchid" src="https://mail.google.com/mail/u/0/?ui=2&ik=ca523202cc&attid=0.1&permmsgid=msg-f:1884790759241819251&th=1a281f35a08c2473&view=fimg&fur=ip&permmsgid=msg-f:1884790759241819251&sz=s0-l75-ft&attbid=ANGjdJ_cPQoUIQRliu-XCJ7S4JW_UGpV9hCQ8A4a30u-s3fF9CGV_NzQLybVe7t4uV-FRDNztZ7frVNvrnvjU4yHpNRncI6-Ih3v-pTvTXsERZVqU5fQojU-l-lOMo4&disp=emb&realattid=5137F079-24F0-445D-A6E1-9B2E8E2F02F0&zw" alt="Orchid JPG ">
+          <div class="title-slide-copy">
+            <h1>HOMEPAGE??</h1>
+            <h2>SILLYMAN'S</h2>
+            <p>Orchid Nursery</p>
+            <p>gimme ur money lol</p>
+          </div>
+          <svg class="slide-art" viewBox="0 0 430 800" role="img" aria-label="Pink orchid placeholder" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="bg1" x2="0" y2="1"><stop stop-color="#bdcad3"/><stop offset="1" stop-color="#f2e8ed"/></linearGradient>
+              <radialGradient id="petal1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#df9ad7"/><stop offset="1" stop-color="#9d5a9f"/></radialGradient>
+            </defs>
+            <rect width="430" height="800" fill="url(#bg1)"/>
+            <rect y="590" width="430" height="210" fill="#9c9e87"/>
+            <g transform="translate(215 410)">
+              <path d="M0 280C-8 155 12 60 5-70" fill="none" stroke="#587347" stroke-width="12"/>
+              <ellipse cx="-62" cy="125" rx="78" ry="28" fill="#6f8559" transform="rotate(28 -62 125)"/>
+              <ellipse cx="58" cy="190" rx="78" ry="27" fill="#77885b" transform="rotate(-24 58 190)"/>
+              <g fill="url(#petal1)" stroke="#a66ba5" stroke-width="3">
+                <ellipse cx="-72" cy="-50" rx="55" ry="76" transform="rotate(-45 -72 -50)"/>
+                <ellipse cx="72" cy="-50" rx="55" ry="76" transform="rotate(45 72 -50)"/>
+                <ellipse cx="-5" cy="-105" rx="58" ry="82"/>
+              </g>
+              <g fill="#b969a9" stroke="#884b84" stroke-width="3">
+                <ellipse cx="-8" cy="-15" rx="45" ry="58"/>
+                <ellipse cx="-72" cy="18" rx="48" ry="38" transform="rotate(-25 -72 18)"/>
+                <ellipse cx="68" cy="18" rx="48" ry="38" transform="rotate(25 68 18)"/>
+              </g>
+              <ellipse cx="0" cy="-20" rx="24" ry="30" fill="#e6c45f"/>
+              <circle cx="-8" cy="-22" r="4" fill="#7d436f"/><circle cx="10" cy="-18" r="4" fill="#7d436f"/>
+            </g>
+          </svg>
+          <div class="shade"></div>
+          <span class="slide-count">1 / 5</span>
+          <div class="details">
+            <div class="shop-label"><span></span> In stock</div>
+            <h1 class="title">Moth Orchid — Pink</h1>
+            <div class="meta"><div class="price">$38.00</div><div class="compare">$48.00</div></div>
+            <button class="add">Add to bag</button>
+          </div>
+          <div class="side-actions">
+            <button class="action"><div class="action-circle">&#9825;</div><div>24k</div></button>
+            <button class="action"><div class="action-circle">&#9633;</div><div>Share</div></button>
+          </div>
+        </article>
+
+
+
+        <!-- Papilionanthe Hookeriana -->
+        <article class="slide">
+          <img class="online-orchid" src="C:\Users\cayma\OneDrive\Desktop\spc_000013129_000147343.jpg" alt="Orchid JPG">
+          <svg class="slide-art" viewBox="0 0 430 800" role="img" aria-label="Purple orchid placeholder" preserveAspectRatio="xMidYMid slice">
+            <defs><linearGradient id="bg2" x2="1" y2="1"><stop stop-color="#404356"/><stop offset="1" stop-color="#d7b9cf"/></linearGradient><radialGradient id="p2"><stop stop-color="#f5dcff"/><stop offset=".55" stop-color="#af70cf"/><stop offset="1" stop-color="#65408e"/></radialGradient></defs>
+            <rect width="430" height="800" fill="url(#bg2)"/><rect y="650" width="430" height="150" fill="#1e2c26"/>
+            <g transform="translate(215 430)">
+              <path d="M0 290C-20 150 5 65 10-65" fill="none" stroke="#5e7047" stroke-width="11"/>
+              <ellipse cx="-62" cy="145" rx="87" ry="30" fill="#718252" transform="rotate(28 -62 145)"/>
+              <g fill="url(#p2)" stroke="#633b83" stroke-width="3">
+                <ellipse cx="-78" cy="-48" rx="62" ry="85" transform="rotate(-48 -78 -48)"/><ellipse cx="78" cy="-48" rx="62" ry="85" transform="rotate(48 78 -48)"/><ellipse cx="0" cy="-112" rx="64" ry="90"/>
+                <ellipse cx="-8" cy="-12" rx="48" ry="62"/><ellipse cx="-76" cy="25" rx="52" ry="40" transform="rotate(-22 -76 25)"/><ellipse cx="76" cy="25" rx="52" ry="40" transform="rotate(22 76 25)"/>
+              </g><ellipse cx="0" cy="-16" rx="25" ry="31" fill="#edcf69"/>
+            </g>
+          </svg>
+          <div class="shade"></div><span class="slide-count">2 / 5</span>
+          <div class="details"><div class="shop-label"><span></span> In stock</div><h1 class="title">Papilionanthe Hookeriana — Violet/White</h1><div class="meta"><div class="price">$32.00</div></div><button class="add">Add to bag</button></div>
+          <div class="side-actions"><button class="action"><div class="action-circle">&#9825;</div><div>18k</div></button><button class="action"><div class="action-circle">&#9633;</div><div>Share</div></button></div>
+        </article>
+
+
+
+        <!-- VANDA FOETIDA -->
+        <article class="slide">
+          <img class="online-orchid" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQN0fwPIkUCbchynAkq7ftFcxYdmykhRHxkaZ1Geoxh0T2E5y1va-VoJbcR&s=10" alt="Orchid JPG">
+          <svg class="slide-art" viewBox="0 0 430 800" role="img" aria-label="White orchid placeholder" preserveAspectRatio="xMidYMid slice">
+            <defs><linearGradient id="bg3" x2="0" y2="1"><stop stop-color="#aec9c7"/><stop offset="1" stop-color="#ede9dc"/></linearGradient><radialGradient id="p3"><stop stop-color="#fff"/><stop offset=".7" stop-color="#ede7ef"/><stop offset="1" stop-color="#bcaec1"/></radialGradient></defs>
+            <rect width="430" height="800" fill="url(#bg3)"/><rect y="610" width="430" height="190" fill="#7d806c"/>
+            <g transform="translate(215 410)">
+              <path d="M0 290C-8 150 15 55 8-70" fill="none" stroke="#57784f" stroke-width="12"/>
+              <ellipse cx="-58" cy="145" rx="82" ry="29" fill="#72895d" transform="rotate(28 -58 145)"/>
+              <g fill="url(#p3)" stroke="#c3bac8" stroke-width="3">
+                <ellipse cx="-78" cy="-48" rx="60" ry="82" transform="rotate(-48 -78 -48)"/><ellipse cx="78" cy="-48" rx="60" ry="82" transform="rotate(48 78 -48)"/><ellipse cx="0" cy="-112" rx="62" ry="88"/>
+                <ellipse cx="-8" cy="-12" rx="48" ry="60"/><ellipse cx="-72" cy="24" rx="50" ry="38" transform="rotate(-22 -72 24)"/><ellipse cx="72" cy="24" rx="50" ry="38" transform="rotate(22 72 24)"/>
+              </g><ellipse cx="0" cy="-16" rx="24" ry="30" fill="#d6b64f"/>
+            </g>
+          </svg>
+          <div class="shade"></div><span class="slide-count">3 / 5</span>
+          <div class="details"><div class="shop-label"><span></span> In stock</div><h1 class="title">Vanda Foetida — Pink/White W/ Yellow/Red Lip</h1><div class="meta"><div class="price">$42.00</div></div><button class="add">Add to bag</button></div>
+          <div class="side-actions"><button class="action"><div class="action-circle">&#9825;</div><div>31k</div></button><button class="action"><div class="action-circle">&#9633;</div><div>Share</div></button></div>
+        </article>
+
+
+
+
+        <article class="slide">
+          <img class="online-orchid" src="https://ngb.org/wp-content/uploads/2022/10/Orchid_CostaFarms8-scaled.jpg" alt="Orchid JPG">
+          <svg class="slide-art" viewBox="0 0 430 800" role="img" aria-label="Orange orchid placeholder" preserveAspectRatio="xMidYMid slice">
+            <defs><linearGradient id="bg4" x2="1" y2="1"><stop stop-color="#8db9aa"/><stop offset="1" stop-color="#e8c59e"/></linearGradient><radialGradient id="p4"><stop stop-color="#ffe8a3"/><stop offset=".55" stop-color="#ed9947"/><stop offset="1" stop-color="#ba573c"/></radialGradient></defs>
+            <rect width="430" height="800" fill="url(#bg4)"/><rect y="625" width="430" height="175" fill="#596d52"/>
+            <g transform="translate(215 430)">
+              <path d="M0 280C-15 145 12 55 5-70" fill="none" stroke="#55734a" stroke-width="11"/><ellipse cx="-60" cy="140" rx="83" ry="28" fill="#6f8958" transform="rotate(28 -60 140)"/>
+              <g fill="url(#p4)" stroke="#bb6544" stroke-width="3">
+                <ellipse cx="-78" cy="-48" rx="60" ry="82" transform="rotate(-48 -78 -48)"/><ellipse cx="78" cy="-48" rx="60" ry="82" transform="rotate(48 78 -48)"/><ellipse cx="0" cy="-112" rx="62" ry="88"/>
+                <ellipse cx="-8" cy="-12" rx="48" ry="60"/><ellipse cx="-72" cy="24" rx="50" ry="38" transform="rotate(-22 -72 24)"/><ellipse cx="72" cy="24" rx="50" ry="38" transform="rotate(22 72 24)"/>
+              </g><ellipse cx="0" cy="-16" rx="24" ry="30" fill="#8b4e43"/>
+            </g>
+          </svg>
+          <div class="shade"></div><span class="slide-count">4 / 5</span>
+          <div class="details"><div class="shop-label"><span></span> In stock</div><h1 class="title">Cattleya — Sunset</h1><div class="meta"><div class="price">$46.00</div></div><button class="add">Add to bag</button></div>
+          <div class="side-actions"><button class="action"><div class="action-circle">&#9825;</div><div>12k</div></button><button class="action"><div class="action-circle">&#9633;</div><div>Share</div></button></div>
+        </article>
+
+
+
+
+        <article class="slide">
+          <img class="online-orchid" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7KQ_ud3K7jhWC1hmGVcHO-ceDgrgA7muLYbIfvFVDpSRIrWKmjNE1zrE&s=10" alt="Orchid JPG">
+          <svg class="slide-art" viewBox="0 0 430 800" role="img" aria-label="Yellow orchid placeholder" preserveAspectRatio="xMidYMid slice">
+            <defs><linearGradient id="bg5" x2="0" y2="1"><stop stop-color="#9ba8b9"/><stop offset="1" stop-color="#dbe1cf"/></linearGradient><radialGradient id="p5"><stop stop-color="#fffbd3"/><stop offset=".58" stop-color="#ead85c"/><stop offset="1" stop-color="#bd9c35"/></radialGradient></defs>
+            <rect width="430" height="800" fill="url(#bg5)"/><rect y="620" width="430" height="180" fill="#69745a"/>
+            <g transform="translate(215 420)">
+              <path d="M0 290C-12 150 10 55 6-70" fill="none" stroke="#55734a" stroke-width="11"/><ellipse cx="-58" cy="140" rx="82" ry="28" fill="#73885b" transform="rotate(28 -58 140)"/>
+              <g fill="url(#p5)" stroke="#baa43e" stroke-width="3">
+                <ellipse cx="-78" cy="-48" rx="60" ry="82" transform="rotate(-48 -78 -48)"/><ellipse cx="78" cy="-48" rx="60" ry="82" transform="rotate(48 78 -48)"/><ellipse cx="0" cy="-112" rx="62" ry="88"/>
+                <ellipse cx="-8" cy="-12" rx="48" ry="60"/><ellipse cx="-72" cy="24" rx="50" ry="38" transform="rotate(-22 -72 24)"/><ellipse cx="72" cy="24" rx="50" ry="38" transform="rotate(22 72 24)"/>
+              </g><ellipse cx="0" cy="-16" rx="24" ry="30" fill="#9a7640"/>
+            </g>
+          </svg>
+          <div class="shade"></div><span class="slide-count">5 / 5</span>
+          <div class="details"><div class="shop-label"><span></span> Limited</div><h1 class="title">Oncidium — Gold</h1><div class="meta"><div class="price">$36.00</div></div><button class="add">Add to bag</button></div>
+          <div class="side-actions"><button class="action"><div class="action-circle">&#9825;</div><div>9k</div></button><button class="action"><div class="action-circle">&#9633;</div><div>Share</div></button></div>
+        </article>
+
+
+
+
+      </div>
+    </section>
+  </main>
+
+  <!-- CaymanCasteel init 12162026 -->
+  <!-- Tiny page actions: the like buttons switch looks and Add to bag gives a quick response. -->
+  <script>
+    document.querySelectorAll(".action").forEach((button) => {
+      button.addEventListener("click", () => {
+        if (button.querySelector(".action-circle").textContent.includes("♡") ||
+            button.querySelector(".action-circle").textContent.includes("♥")) {
+          button.classList.toggle("liked");
+          button.querySelector(".action-circle").textContent =
+            button.classList.contains("liked") ? "♥" : "♡";
+        }
+      });
+    });
+
+    document.querySelectorAll(".add").forEach((button) => {
+      button.addEventListener("click", () => {
+        const original = button.textContent;
+        button.textContent = "Added ✓";
+        setTimeout(() => { button.textContent = original; }, 1400);
+      });
+    });
+  </script>
+</body>
+<!-- CaymanCasteel init 12162026 -->
+</html>
