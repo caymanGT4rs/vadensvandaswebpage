@@ -94,13 +94,22 @@
 
     .home-overlay {
       position: absolute;
-      z-index: 4;
+      z-index: 6;
       inset: 0;
       overflow: hidden;
       color: white;
       text-align: center;
-      pointer-events: none;
+      pointer-events: auto;
+      touch-action: none;
       will-change: transform, opacity;
+      transition: transform .28s ease, opacity .28s ease;
+    }
+
+    .home-overlay.is-released {
+      transform: translateY(-100%) !important;
+      opacity: 0 !important;
+      visibility: hidden;
+      pointer-events: none;
     }
 
     .home-overlay::before {
@@ -174,6 +183,17 @@
     }
 
     .home-overlay-copy .contact-info strong { color: white; }
+
+    /* While the homepage is visible, the underlying product information is
+       kept unreadable behind the overlay. */
+    .phone.home-overlay-visible .feed .details,
+    .phone.home-overlay-visible .feed .shop-label,
+    .phone.home-overlay-visible .feed .side-actions,
+    .phone.home-overlay-visible .feed .slide-count {
+      filter: blur(7px);
+      opacity: .45;
+      transition: filter .2s ease, opacity .2s ease;
+    }
 
     .shade {
       position: absolute;
@@ -354,7 +374,7 @@
   <!-- CaymanCasteel init 12162026 -->
   <main class="app">
     <!-- CaymanCasteel init 12162026 -->
-    <section class="phone" aria-label="vadensvandaswebpage orchid product feed">
+    <section class="phone home-overlay-visible" aria-label="vadensvandaswebpage orchid product feed">
       <header class="topbar">
         <div class="brand">vadensvandaswebpage</div>
         <!-- CaymanCasteel init 12162026 -->
@@ -562,16 +582,53 @@
       });
     });
 
-    const feed = document.getElementById("feed");
     const homeOverlay = document.getElementById("homeOverlay");
+    let overlayStartY = null;
+    let overlayOffset = 0;
 
-    feed.addEventListener("scroll", () => {
-      const distance = feed.clientHeight * 0.85;
-      const progress = Math.min(feed.scrollTop / distance, 1);
-      homeOverlay.style.transform = `translateY(${(-progress * 100)}%)`;
+    function setOverlayOffset(offset) {
+      overlayOffset = Math.max(-homeOverlay.clientHeight, Math.min(0, offset));
+      const progress = Math.abs(overlayOffset) / homeOverlay.clientHeight;
+      homeOverlay.style.transition = "none";
+      homeOverlay.style.transform = `translateY(${overlayOffset}px)`;
       homeOverlay.style.opacity = String(1 - progress);
-      homeOverlay.style.visibility = progress >= 1 ? "hidden" : "visible";
+    }
+
+    function finishOverlaySwipe() {
+      homeOverlay.style.transition = "";
+      if (Math.abs(overlayOffset) > homeOverlay.clientHeight * 0.22) {
+        homeOverlay.classList.add("is-released");
+        homeOverlay.closest(".phone").classList.remove("home-overlay-visible");
+      } else {
+        setOverlayOffset(0);
+        homeOverlay.style.transition = "";
+      }
+    }
+
+    homeOverlay.addEventListener("touchstart", (event) => {
+      overlayStartY = event.touches[0].clientY;
+      homeOverlay.style.transition = "none";
     }, { passive: true });
+
+    homeOverlay.addEventListener("touchmove", (event) => {
+      if (overlayStartY === null) return;
+      event.preventDefault();
+      const distance = event.touches[0].clientY - overlayStartY;
+      setOverlayOffset(distance < 0 ? distance : 0);
+    }, { passive: false });
+
+    homeOverlay.addEventListener("touchend", () => {
+      overlayStartY = null;
+      finishOverlaySwipe();
+    });
+
+    homeOverlay.addEventListener("wheel", (event) => {
+      event.preventDefault();
+      setOverlayOffset(overlayOffset - event.deltaY);
+      if (Math.abs(overlayOffset) >= homeOverlay.clientHeight * 0.22) {
+        finishOverlaySwipe();
+      }
+    }, { passive: false });
   </script>
 </body>
 <!-- CaymanCasteel init 12162026 -->
