@@ -167,22 +167,36 @@
 
     .home-overlay-copy .intro {
       max-width: 330px;
-      margin: 0 auto 16px;
+      margin: 0 auto 12px;
       color: rgba(255,255,255,.88);
       font-size: 14px;
       line-height: 1.45;
     }
 
-    .home-overlay-copy .contact-info {
-      margin: 0 auto;
-      padding: 13px 10px 0;
+    .home-overlay-copy .swipe-cue {
+      margin: 0;
+      color: white;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .home-overlay-contact {
+      position: absolute;
+      z-index: 3;
+      left: 30px;
+      right: 30px;
+      bottom: max(24px, env(safe-area-inset-bottom));
+      padding-top: 13px;
       border-top: 1px solid rgba(255,255,255,.48);
       color: rgba(255,255,255,.84);
       font-size: 12px;
       line-height: 1.55;
+      text-align: center;
     }
 
-    .home-overlay-copy .contact-info strong { color: white; }
+    .home-overlay-contact strong { color: white; }
 
     /* While the homepage is visible, the underlying product information is
        kept unreadable behind the overlay. */
@@ -376,7 +390,7 @@
     <!-- CaymanCasteel init 12162026 -->
     <section class="phone home-overlay-visible" aria-label="vadensvandaswebpage orchid product feed">
       <header class="topbar">
-        <div class="brand">vadensvandaswebpage</div>
+        <div class="brand">Work in progress - Orchid webpage</div>
         <!-- CaymanCasteel init 12162026 -->
         <div class="top-actions">
           <button class="icon-btn" aria-label="Search">
@@ -399,13 +413,14 @@
           <img class="home-overlay-logo" src="vadenimages/VadensLogo.jpg" alt="Vaden's and Vanda's logo">
           <div class="home-overlay-copy">
             <p class="eyebrow">Specialty orchid nursery</p>
-            <h1>Plants chosen with care.</h1>
-            <p class="intro">Explore distinctive orchids, thoughtfully selected for collectors and everyday plant lovers.</p>
-            <div class="contact-info">
-              <strong>Visit or contact us</strong><br>
-              email@example.com &bull; (555) 555-5555<br>
-              123 Orchid Lane &bull; Mon-Sat 9am-5pm
-            </div>
+            <h1>Plants I just found on the side of the road</h1>
+            <p class="intro">Give me your money, I'm trying my hardest.</p>
+            <p class="swipe-cue">Swipe up to see products</p>
+          </div>
+          <div class="home-overlay-contact">
+            <strong>Visit or contact us</strong><br>
+            email@example.com &bull; (555) 555-5555<br>
+            123 Orchid Lane &bull; Mon-Sat 9am-5pm
           </div>
         </div>
       </div>
