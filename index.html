@@ -87,25 +87,47 @@
       filter: drop-shadow(0 18px 18px rgba(0, 0, 0, .28));
     }
 
-    /* Homepage hero: the logo stays prominent without filling or cropping.
-       CaymanCasteel init 12162026 */
+    /* Homepage hero: a blurred preview of the next product creates a readable,
+       image-led opening screen. CaymanCasteel init 12162026 */
     .slide.title-slide {
-      background: #f4f1ea;
-      color: #263128;
+      background: #31372f;
+      color: white;
+      isolation: isolate;
+    }
+
+    .slide.title-slide::before {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      inset: -24px;
+      background: url("vadenimages/papihooker.jpg") center / cover no-repeat;
+      filter: blur(18px) brightness(.72) saturate(.85);
+      transform: scale(1.08);
+    }
+
+    .slide.title-slide::after {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(20,24,20,.16), rgba(20,24,20,.34) 45%, rgba(20,24,20,.72)),
+        rgba(30,35,29,.18);
+    }
+
+    .slide.title-slide .online-orchid {
+      z-index: 2;
+      left: 50%;
+      top: 8%;
+      width: 68%;
+      height: 31%;
+      transform: translateX(-50%);
+      object-fit: contain;
+      filter: none;
     }
 
     .title-slide .shade {
       display: none;
-    }
-
-    .slide.title-slide .online-orchid {
-      left: 50%;
-      top: 10%;
-      width: 74%;
-      height: 35%;
-      transform: translateX(-50%);
-      object-fit: contain;
-      filter: none;
     }
 
     .title-slide .details,
@@ -117,17 +139,17 @@
     .title-slide-copy {
       position: absolute;
       z-index: 3;
-      left: 28px;
-      right: 28px;
-      top: 46%;
+      left: 30px;
+      right: 30px;
+      top: 43%;
       text-align: center;
-      color: #263128;
-      text-shadow: none;
+      color: white;
+      text-shadow: 0 2px 14px rgba(0,0,0,.45);
     }
 
     .title-slide-copy .eyebrow {
       margin: 0 0 8px;
-      color: #68766b;
+      color: rgba(255,255,255,.78);
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 2.2px;
@@ -135,17 +157,18 @@
     }
 
     .title-slide-copy h1 {
-      margin: 0 0 10px;
+      margin: 0 auto 10px;
+      max-width: 350px;
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 34px;
+      font-size: 36px;
       font-weight: 500;
-      line-height: 1;
+      line-height: 1.02;
     }
 
     .title-slide-copy .intro {
       max-width: 330px;
       margin: 0 auto 16px;
-      color: #596259;
+      color: rgba(255,255,255,.88);
       font-size: 14px;
       line-height: 1.45;
     }
@@ -153,14 +176,14 @@
     .title-slide-copy .contact-info {
       margin: 0 auto;
       padding: 13px 10px 0;
-      border-top: 1px solid #c8cec5;
-      color: #596259;
+      border-top: 1px solid rgba(255,255,255,.48);
+      color: rgba(255,255,255,.84);
       font-size: 12px;
       line-height: 1.55;
     }
 
     .title-slide-copy .contact-info strong {
-      color: #263128;
+      color: white;
     }
 
     .shade {
@@ -182,6 +205,10 @@
       align-items: center;
       justify-content: space-between;
       padding: max(14px, env(safe-area-inset-top)) 14px 10px;
+    }
+
+    .title-slide .topbar {
+      color: white;
     }
 
     .brand {
