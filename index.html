@@ -87,67 +87,58 @@
       filter: drop-shadow(0 18px 18px rgba(0, 0, 0, .28));
     }
 
-    /* Homepage hero: a blurred preview of the next product creates a readable,
-       image-led opening screen. CaymanCasteel init 12162026 */
-    .slide.title-slide {
-      background: #31372f;
+    /* Homepage overlay: the whole blurred preview and its text swipe away
+       together, revealing the next product underneath.
+       CaymanCasteel init 12162026 */
+    .slide.title-slide { display: none; }
+
+    .home-overlay {
+      position: absolute;
+      z-index: 4;
+      inset: 0;
+      overflow: hidden;
       color: white;
-      isolation: isolate;
+      text-align: center;
+      pointer-events: none;
+      will-change: transform, opacity;
     }
 
-    .slide.title-slide::before {
+    .home-overlay::before {
       content: "";
       position: absolute;
-      z-index: 0;
       inset: -24px;
       background: url("vadenimages/papihooker.jpg") center / cover no-repeat;
       filter: blur(18px) brightness(.72) saturate(.85);
       transform: scale(1.08);
     }
 
-    .slide.title-slide::after {
+    .home-overlay::after {
       content: "";
       position: absolute;
-      z-index: 1;
       inset: 0;
-      background:
-        linear-gradient(180deg, rgba(20,24,20,.16), rgba(20,24,20,.34) 45%, rgba(20,24,20,.72)),
-        rgba(30,35,29,.18);
+      background: linear-gradient(180deg, rgba(20,24,20,.16), rgba(20,24,20,.34) 45%, rgba(20,24,20,.72));
     }
 
-    .slide.title-slide .online-orchid {
+    .home-overlay-content {
+      position: relative;
       z-index: 2;
-      left: 50%;
-      top: 8%;
-      width: 68%;
-      height: 31%;
-      transform: translateX(-50%);
-      object-fit: contain;
-      filter: none;
-    }
-
-    .title-slide .shade {
-      display: none;
-    }
-
-    .title-slide .details,
-    .title-slide .side-actions,
-    .title-slide .slide-count {
-      display: none;
-    }
-
-    .title-slide-copy {
-      position: absolute;
-      z-index: 3;
-      left: 30px;
-      right: 30px;
-      top: 43%;
-      text-align: center;
-      color: white;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 86px 30px 30px;
       text-shadow: 0 2px 14px rgba(0,0,0,.45);
     }
 
-    .title-slide-copy .eyebrow {
+    .home-overlay-logo {
+      width: 68%;
+      max-height: 31%;
+      object-fit: contain;
+    }
+
+    .home-overlay-copy { margin-top: 2%; }
+
+    .home-overlay-copy .eyebrow {
       margin: 0 0 8px;
       color: rgba(255,255,255,.78);
       font-size: 11px;
@@ -156,7 +147,7 @@
       text-transform: uppercase;
     }
 
-    .title-slide-copy h1 {
+    .home-overlay-copy h1 {
       margin: 0 auto 10px;
       max-width: 350px;
       font-family: Georgia, "Times New Roman", serif;
@@ -165,7 +156,7 @@
       line-height: 1.02;
     }
 
-    .title-slide-copy .intro {
+    .home-overlay-copy .intro {
       max-width: 330px;
       margin: 0 auto 16px;
       color: rgba(255,255,255,.88);
@@ -173,7 +164,7 @@
       line-height: 1.45;
     }
 
-    .title-slide-copy .contact-info {
+    .home-overlay-copy .contact-info {
       margin: 0 auto;
       padding: 13px 10px 0;
       border-top: 1px solid rgba(255,255,255,.48);
@@ -182,9 +173,7 @@
       line-height: 1.55;
     }
 
-    .title-slide-copy .contact-info strong {
-      color: white;
-    }
+    .home-overlay-copy .contact-info strong { color: white; }
 
     .shade {
       position: absolute;
@@ -385,6 +374,22 @@
         </div>
       </header>
 
+      <div class="home-overlay" id="homeOverlay" aria-hidden="true">
+        <div class="home-overlay-content">
+          <img class="home-overlay-logo" src="vadenimages/VadensLogo.jpg" alt="Vaden's and Vanda's logo">
+          <div class="home-overlay-copy">
+            <p class="eyebrow">Specialty orchid nursery</p>
+            <h1>Plants chosen with care.</h1>
+            <p class="intro">Explore distinctive orchids, thoughtfully selected for collectors and everyday plant lovers.</p>
+            <div class="contact-info">
+              <strong>Visit or contact us</strong><br>
+              email@example.com &bull; (555) 555-5555<br>
+              123 Orchid Lane &bull; Mon-Sat 9am-5pm
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- Each article below is one full-screen product slide. -->
 
 
@@ -556,6 +561,17 @@
         setTimeout(() => { button.textContent = original; }, 1400);
       });
     });
+
+    const feed = document.getElementById("feed");
+    const homeOverlay = document.getElementById("homeOverlay");
+
+    feed.addEventListener("scroll", () => {
+      const distance = feed.clientHeight * 0.85;
+      const progress = Math.min(feed.scrollTop / distance, 1);
+      homeOverlay.style.transform = `translateY(${(-progress * 100)}%)`;
+      homeOverlay.style.opacity = String(1 - progress);
+      homeOverlay.style.visibility = progress >= 1 ? "hidden" : "visible";
+    }, { passive: true });
   </script>
 </body>
 <!-- CaymanCasteel init 12162026 -->
