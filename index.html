@@ -109,7 +109,7 @@
       z-index: 3;
       left: 24px;
       right: 24px;
-      bottom: 12%;
+      top: 52%;
       text-align: center;
       text-shadow: 0 2px 14px rgba(0, 0, 0, .55);
     }
@@ -125,6 +125,16 @@
       font-size: 14px;
       letter-spacing: 2px;
       text-transform: uppercase;
+    }
+
+    .title-slide-copy .contact-info {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, .65);
+      font-size: 12px;
+      line-height: 1.55;
+      letter-spacing: 1px;
+      text-transform: none;
     }
 
     .shade {
@@ -166,6 +176,15 @@
       background: rgba(0,0,0,.32);
       backdrop-filter: blur(10px);
       cursor: pointer;
+      display: grid;
+      place-items: center;
+      padding: 7px;
+    }
+
+    .icon-btn img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
     }
 
     /* CaymanCasteel init 12162026 -->
@@ -294,8 +313,8 @@
         <div class="brand">vadensvandaswebpage</div>
         <!-- CaymanCasteel init 12162026 -->
         <div class="top-actions">
-          <button class="icon-btn" aria-label="Search">&#128269;</button>
-          <button class="icon-btn" aria-label="Shopping bag">&#128717;</button>
+          <button class="icon-btn" aria-label="Search"><img src="vadenimages/search-outline.png" alt=""></button>
+          <button class="icon-btn" aria-label="Shopping bag"><img src="vadenimages/cart-outline.png" alt=""></button>
         </div>
       </header>
 
@@ -311,7 +330,10 @@
             <h1>HOMEPAGE??</h1>
             <h2>SILLYMAN'S</h2>
             <p>Orchid Nursery</p>
-            <p>gimme ur money lol</p>
+            <p class="contact-info">
+              Contact: email@example.com &bull; (555) 555-5555<br>
+              123 Orchid Lane &bull; Hours: Mon-Sat 9am-5pm
+            </p>
           </div>
           <svg class="slide-art" viewBox="0 0 430 800" role="img" aria-label="Pink orchid placeholder" preserveAspectRatio="xMidYMid slice">
             <defs>
