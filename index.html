@@ -87,15 +87,25 @@
       filter: drop-shadow(0 18px 18px rgba(0, 0, 0, .28));
     }
 
-    /* The first slide uses the image's natural proportions instead of filling
-       the whole screen. CaymanCasteel init 12162026 */
+    /* Homepage hero: the logo stays prominent without filling or cropping.
+       CaymanCasteel init 12162026 */
+    .slide.title-slide {
+      background: #f4f1ea;
+      color: #263128;
+    }
+
+    .title-slide .shade {
+      display: none;
+    }
+
     .slide.title-slide .online-orchid {
       left: 50%;
-      top: 14%;
-      width: 85%;
-      height: auto;
+      top: 10%;
+      width: 74%;
+      height: 35%;
       transform: translateX(-50%);
       object-fit: contain;
+      filter: none;
     }
 
     .title-slide .details,
@@ -107,34 +117,50 @@
     .title-slide-copy {
       position: absolute;
       z-index: 3;
-      left: 24px;
-      right: 24px;
-      top: 52%;
+      left: 28px;
+      right: 28px;
+      top: 46%;
       text-align: center;
-      text-shadow: 0 2px 14px rgba(0, 0, 0, .55);
+      color: #263128;
+      text-shadow: none;
     }
 
-    .title-slide-copy h1 {
+    .title-slide-copy .eyebrow {
       margin: 0 0 8px;
-      font-size: 38px;
-      line-height: .95;
-    }
-
-    .title-slide-copy p {
-      margin: 0;
-      font-size: 14px;
-      letter-spacing: 2px;
+      color: #68766b;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2.2px;
       text-transform: uppercase;
     }
 
+    .title-slide-copy h1 {
+      margin: 0 0 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 34px;
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    .title-slide-copy .intro {
+      max-width: 330px;
+      margin: 0 auto 16px;
+      color: #596259;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
     .title-slide-copy .contact-info {
-      margin-top: 14px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(255, 255, 255, .65);
+      margin: 0 auto;
+      padding: 13px 10px 0;
+      border-top: 1px solid #c8cec5;
+      color: #596259;
       font-size: 12px;
       line-height: 1.55;
-      letter-spacing: 1px;
-      text-transform: none;
+    }
+
+    .title-slide-copy .contact-info strong {
+      color: #263128;
     }
 
     .shade {
@@ -181,10 +207,14 @@
       padding: 7px;
     }
 
-    .icon-btn img {
-      width: 24px;
-      height: 24px;
-      object-fit: contain;
+    .icon-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     /* CaymanCasteel init 12162026 -->
@@ -313,8 +343,18 @@
         <div class="brand">vadensvandaswebpage</div>
         <!-- CaymanCasteel init 12162026 -->
         <div class="top-actions">
-          <button class="icon-btn" aria-label="Search"><img src="vadenimages/search-outline.png" alt=""></button>
-          <button class="icon-btn" aria-label="Shopping bag"><img src="vadenimages/cart-outline.png" alt=""></button>
+          <button class="icon-btn" aria-label="Search">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5"></circle>
+              <line x1="16" y1="16" x2="21" y2="21"></line>
+            </svg>
+          </button>
+          <button class="icon-btn" aria-label="Shopping bag">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h16l-1.2 13H5.2L4 7Z"></path>
+              <path d="M8.5 9V6.5a3.5 3.5 0 0 1 7 0V9"></path>
+            </svg>
+          </button>
         </div>
       </header>
 
@@ -327,13 +367,14 @@
         <article class="slide title-slide">
           <img class="online-orchid" src="vadenimages/VadensLogo.jpg" alt="Orchid JPG ">
           <div class="title-slide-copy">
-            <h1>HOMEPAGE??</h1>
-            <h2>SILLYMAN'S</h2>
-            <p>Orchid Nursery</p>
-            <p class="contact-info">
-              Contact: email@example.com &bull; (555) 555-5555<br>
-              123 Orchid Lane &bull; Hours: Mon-Sat 9am-5pm
-            </p>
+            <p class="eyebrow">Specialty orchid nursery</p>
+            <h1>Plants chosen with care.</h1>
+            <p class="intro">Explore distinctive orchids, thoughtfully selected for collectors and everyday plant lovers.</p>
+            <div class="contact-info">
+              <strong>Visit or contact us</strong><br>
+              email@example.com &bull; (555) 555-5555<br>
+              123 Orchid Lane &bull; Mon-Sat 9am-5pm
+            </div>
           </div>
           <svg class="slide-art" viewBox="0 0 430 800" role="img" aria-label="Pink orchid placeholder" preserveAspectRatio="xMidYMid slice">
             <defs>
